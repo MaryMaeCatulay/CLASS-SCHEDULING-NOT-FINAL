@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchedPro - Scheduling System</title>
+    <link rel="stylesheet" href="assets/uikit/css/uikit.min.css" />
+    <style>
+        :root {
+            --b900:#1a2d45;
+            --b800:#1e3a5f;
+            --b700:#1d4f80;
+            --b600:#1a4c85;
+            --b500:#2181F0;
+            --b400:#4FACFF;
+            --b300:#7AC8FF;
+            --b200:#9ac3e2;
+            --b100:#c3e6ff;
+            --b50:#EFF8FF;
+            --bg:#d0dce9;
+            --surface:#FFFFFF;
+            --surface2:#e4edf7;
+            --surface3:#EFF6FF;
+            --ink:#0A2540;
+            --ink2:#2E5175;
+            --ink3:#607D9A;
+            --ink4:#98B3CC;
+            --line:rgba(33,129,240,.12);
+            --line2:rgba(33,129,240,.2);
+            --line3:rgba(33,129,240,.38);
+        }
+        body {
+            padding: 40px 20px;
+            background: var(--bg);
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--ink);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--surface2);
+            border-radius: 16px;
+            box-shadow: 0 2px 16px 0 var(--line2);
+            padding: 32px 24px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--ink);
+        }
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0;
+            color: var(--b700);
+            text-shadow: 2px 2px 4px var(--line);
+        }
+        .header p {
+            font-size: 1.2rem;
+            margin: 10px 0 0 0;
+            opacity: 0.95;
+            color: var(--ink3);
+        }
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .module-card {
+            background: var(--surface);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 24px 0 var(--line2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--ink2);
+            display: flex;
+            flex-direction: column;
+            border-top: 5px solid var(--b500);
+        }
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 32px 0 var(--line3);
+        }
+        .module-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .module-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--b700);
+            margin-bottom: 10px;
+        }
+        .module-description {
+            color: var(--ink3);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        .module-status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: auto;
+            background: var(--b100);
+            color: var(--b700);
+        }
+        .status-ready {
+            background: var(--b100) !important;
+            color: var(--b700) !important;
+        }
+        .status-warning {
+            background: var(--b50) !important;
+            color: var(--b500) !important;
+        }
+        .info-section {
+            background: var(--surface3);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 2px 12px 0 var(--line2);
+            color: var(--ink2);
+        }
+        .info-section h2 {
+            color: var(--b500);
+            font-weight: 800;
+            margin-top: 0;
+        }
+        .quick-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        .quick-links a {
+            background: var(--b500);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: background .2s;
+        }
+        .quick-links a:hover {
+            background: var(--b600);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 SchedPro</h1>
+            <p>School Scheduling & Enrollment System</p>
+        </div>
+
+        <div class="modules-grid">
+            <!-- Module 1 -->
+            <a href="module1.html" class="module-card" style="border-top: 5px solid var(--b500);">
+                <div class="module-icon">📝</div>
+                <div class="module-title">Module 1</div>
+                <div class="module-description">Section Creation & Assignment</div>
+                <div class="module-status status-ready">✓ Ready</div>
+            </a>
+
+            <!-- Module 2 -->
+            <a href="module2.html" class="module-card" style="border-top: 5px solid var(--b500);">
+                <div class="module-icon">🕐</div>
+                <div class="module-title">Module 2</div>
+                <div class="module-description">Class Timetable Generation</div>
+                <div class="module-status status-ready">✓ Ready</div>
+            </a>
+
+            <!-- Module 3 -->
+            <a href="module3.html" class="module-card" style="border-top: 5px solid var(--b500);">
+                <div class="module-icon">🏢</div>
+                <div class="module-title">Module 3</div>
+                <div class="module-description">Room Assignment & Validation</div>
+                <div class="module-status status-ready">✓ Ready</div>
+            </a>
+
+            <!-- Module 4 -->
+            <a href="module4.html" class="module-card" style="border-top: 5px solid var(--b500);">
+                <div class="module-icon">👨‍🏫</div>
+                <div class="module-title">Module 4</div>
+                <div class="module-description">Teacher Loading Management</div>
+                <div class="module-status status-ready">✓ Ready</div>
+            </a>
+
+            <!-- Module 5 -->
+            <a href="module5.html" class="module-card" style="border-top: 5px solid var(--b500);">
+                <div class="module-icon">🔍</div>
+                <div class="module-title">Module 5</div>
+                <div class="module-description">System Conflict Scanner</div>
+                <div class="module-status status-ready">✓ Ready</div>
+            </a>
+        </div>
+
+    </div>
+
+    <script src="assets/uikit/js/uikit.min.js"></script>
+    <script>
+        // Check database connection on page load
+        fetch('api_section.php?action=getSections')
+            .then(r => r.json())
+            .then(d => {
+                const statusDiv = document.getElementById('dbStatus');
+                const statusText = document.getElementById('dbStatusText');
+                statusDiv.style.display = 'block';
+                statusDiv.style.background = 'var(--b100)';
+                statusText.innerHTML = '✅ <strong style="color: var(--b700);">Database Connected!</strong> All systems operational.';
+                console.log('Database connection successful', d);
+            })
+            .catch(e => {
+                const statusDiv = document.getElementById('dbStatus');
+                const statusText = document.getElementById('dbStatusText');
+                statusDiv.style.display = 'block';
+                statusDiv.style.background = 'var(--b50)';
+                statusText.innerHTML = '❌ <strong style="color: var(--b500);">Database NOT connected!</strong> Please start XAMPP (Apache & MySQL must be GREEN)';
+                console.error('Database connection failed:', e);
+            });
+    </script>
+</body>
+</html>

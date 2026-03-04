@@ -1,0 +1,219 @@
+/* Force plain style for PROCEED button in module1.html */
+body:has(.header-title) .btn-plain, 
+body:has(.header-title) .btn-plain.uk-button, 
+body:has(.header-title) .btn-plain.uk-button-primary, 
+body:has(.header-title) .btn-plain.uk-button-default {
+    background: #fff !important;
+    color: #222 !important;
+    border-radius: 10px !important;
+    font-weight: 700;
+    font-size: 1.08em;
+    border: 1.5px solid #f2f4f7 !important;
+    box-shadow: 0 2px 8px 0 rgba(26,45,69,0.06);
+    padding: 12px 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background .2s, box-shadow .2s, color .2s;
+}
+body:has(.header-title) .btn-plain:hover, 
+body:has(.header-title) .btn-plain.uk-button:hover, 
+body:has(.header-title) .btn-plain.uk-button-primary:hover, 
+body:has(.header-title) .btn-plain.uk-button-default:hover {
+    background: #f4f7fa !important;
+    color: #111 !important;
+    box-shadow: 0 4px 16px 0 rgba(26,45,69,0.10);
+}
+
+/* === SchedPro Academic System Redesign === */
+
+:root {
+  --b900:#1a2d45;
+  --b800:#1e3a5f;
+  --b700:#1d4f80;
+  --b600:#1a4c85;
+  --b500:#2181F0;
+  --b400:#4FACFF;
+  --b300:#7AC8FF;
+  --b200:#dee3e7;
+  --b100:#e6eaec;
+  --b50:#EFF8FF;
+  --bg:#d0dce9;
+  --surface:#FFFFFF;
+  --surface2:#e4edf7;
+  --surface3:#EFF6FF;
+  --ink:#0A2540;
+  --ink2:#2E5175;
+  --ink3:#607D9A;
+  --ink4:#98B3CC;
+  --line:rgba(33,129,240,.12);
+  --line2:rgba(33,129,240,.2);
+  --line3:rgba(33,129,240,.38);
+}
+
+body {
+    padding: 30px;
+    background: var(--bg);
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--ink);
+}
+
+/* cards and containers */
+.uk-card {
+    position: relative;
+    border-radius: 12px;
+    border-top: 5px solid var(--b500);
+    box-shadow: 0 4px 24px 0 rgba(238, 239, 240, 0.08);
+    background: var(--surface);
+    transition: transform .2s, box-shadow .2s;
+    border: 1px solid var(--line2);
+}
+.uk-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px 0 rgba(237, 239, 241, 0.14);
+}
+.uk-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--b500), var(--b300));
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+/* header titles */
+.header-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 20px;
+    background: none;
+    letter-spacing: 0.5px;
+}
+
+/* form inputs and selects */
+.uk-input, .uk-select {
+    border: 2px solid var(--b300);
+    height: 45px;
+    border-radius: 10px;
+    font-weight: 600;
+    background: var(--surface2);
+    color: var(--ink2);
+    transition: box-shadow .2s, border-color .2s;
+    box-shadow: none;
+}
+.uk-input:focus, .uk-select:focus {
+    box-shadow: 0 0 0 2px var(--b400);
+    border-color: var(--b500);
+    outline: none;
+    background: var(--surface3);
+}
+
+/* primary and secondary buttons */
+.uk-button, .btn-blue, .btn-scan {
+    background: var(--b500) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 700;
+    box-shadow: 0 2px 8px 0 rgba(33,129,240,0.10);
+    transition: background .3s, transform .2s, box-shadow .2s;
+    padding: 12px 28px;
+}
+.uk-button:hover, .btn-blue:hover, .btn-scan:hover {
+    background: var(--b600) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px 0 rgba(33,129,240,0.16);
+}
+
+/* table styling improvements */
+.uk-table tbody tr:nth-child(even) { background: var(--surface2); }
+.uk-table tr:hover { background: var(--b50); }
+th {
+    background: var(--b700) !important;
+    color: #fff !important;
+    text-align: center !important;
+    font-weight: 700;
+    border-bottom: 2px solid var(--line2) !important;
+}
+td {
+    color: var(--ink2);
+    border-bottom: 1px solid var(--line) !important;
+}
+
+/* timetable slots */
+.time-slot:hover {
+    background: var(--b100);
+    box-shadow: inset 0 0 5px var(--line2);
+}
+.time-slot:empty::before {
+    content: "-";
+    color: var(--ink4);
+}
+
+/* smaller utilities */
+.uk-form-label {
+    font-weight: 700;
+    color: var(--ink3);
+}
+
+/* additional spacing for headers */
+.uk-card .header-title + * { margin-top: 15px; }
+
+/* alert and status */
+.uk-alert-danger {
+    background: var(--b50) !important;
+    color: #c0392b !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--line3) !important;
+}
+
+/* label chips */
+.uk-label {
+    background: var(--b500) !important;
+    color: #fff !important;
+    border-radius: 6px !important;
+    font-weight: 700;
+    font-size: 0.95em;
+    padding: 4px 12px;
+}
+
+/* container backgrounds */
+.uk-container, .container {
+    background: var(--surface2);
+    border-radius: 12px;
+    box-shadow: 0 2px 12px 0 rgba(33,129,240,0.06);
+    padding: 32px 24px;
+    margin-bottom: 32px;
+}
+
+/* status badges */
+.status-ready {
+    background: var(--b100) !important;
+    color: var(--b700) !important;
+}
+.status-warning {
+    background: var(--b50) !important;
+    color: var(--b500) !important;
+}
+
+/* info sections */
+.info-section {
+    background: var(--surface3);
+    border-radius: 12px;
+    box-shadow: 0 2px 12px 0 rgba(33,129,240,0.06);
+    color: var(--ink2);
+}
+
+/* quick links */
+.quick-links a {
+    background: var(--b500);
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: background .2s;
+}
+.quick-links a:hover {
+    background: var(--b600);
+}
